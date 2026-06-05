@@ -1,0 +1,102 @@
+.container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 250px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.container:focus-within {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px var(--border-focus);
+}
+
+.editorWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.textarea,
+.backdrop {
+  width: 100%;
+  height: 100%;
+  min-height: 250px;
+  margin: 0;
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  border: none;
+  border-radius: 0;
+}
+
+.textarea {
+  position: relative;
+  z-index: 2;
+  color: var(--text-primary);
+  background-color: transparent;
+  caret-color: var(--text-primary);
+  resize: none;
+  outline: none;
+  overflow-y: auto;
+  display: block;
+}
+
+.backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  color: transparent;
+  background-color: transparent;
+  pointer-events: none;
+  overflow-y: auto;
+  scrollbar-width: none; /* Hide scrollbar for backdrop to prevent mismatch */
+}
+
+.backdrop::-webkit-scrollbar {
+  display: none; /* Hide scrollbar in webkit browsers */
+}
+
+/* Fallback highlighted mark styling */
+.fallbackMark {
+  color: transparent;
+  border-radius: 2px;
+}
+
+.fallbackMark0 { background-color: var(--match-0); border-bottom: 1px solid var(--match-border-0); }
+.fallbackMark1 { background-color: var(--match-1); border-bottom: 1px solid var(--match-border-1); }
+.fallbackMark2 { background-color: var(--match-2); border-bottom: 1px solid var(--match-border-2); }
+.fallbackMark3 { background-color: var(--match-3); border-bottom: 1px solid var(--match-border-3); }
+
+.fallbackMarkActive {
+  background-color: rgba(99, 102, 241, 0.4);
+  border-bottom: 2px solid var(--accent-primary);
+}
+
+.statsBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  background-color: var(--bg-tertiary);
+  border-top: 1px solid var(--border-color);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.statsLeft {
+  display: flex;
+  gap: 16px;
+}
+
+.statsRight {
+  font-weight: 500;
+}
